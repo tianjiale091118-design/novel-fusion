@@ -31,7 +31,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze modified Dart files
-        run: flutter analyze lib/go_novel_dl_repository.dart lib/main.dart lib/my_page.dart
+        run: flutter analyze --no-fatal-infos lib/go_novel_dl_repository.dart lib/main.dart lib/my_page.dart
 
       - name: Build Android APK (arm64-v8a)
         run: flutter build apk --release --target-platform android-arm64

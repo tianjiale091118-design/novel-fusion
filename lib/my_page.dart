@@ -296,6 +296,7 @@ class MyPage extends StatelessWidget {
                         final ok = await GoNovelDlRepository.checkHealth(
                           controller.text,
                         );
+                        if (!dialogContext.mounted) return;
                         setDialogState(() {
                           testing = false;
                           statusText = ok
@@ -303,6 +304,7 @@ class MyPage extends StatelessWidget {
                               : '服务返回异常状态。';
                         });
                       } catch (e) {
+                        if (!dialogContext.mounted) return;
                         setDialogState(() {
                           testing = false;
                           statusText = '连接失败：$e';

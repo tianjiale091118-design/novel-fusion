@@ -13,7 +13,6 @@ import 'app_licenses.dart';
 import 'app_repository.dart';
 import 'catalog.dart';
 import 'go_novel_dl_repository.dart';
-import 'legacy_wenku_repository.dart';
 import 'library_state.dart';
 import 'local_platform.dart';
 import 'local_series_actions.dart';
@@ -100,7 +99,7 @@ Future<void> main() async {
           account: account,
           // The authenticated novellist response already contains book metadata.
           // Reuse its adapter, pagination and the existing account session.
-          publications: remote as PublicationCatalog,
+          publications: remote,
           shelfSync: WenkuShelfSync(
             account: account,
             library: state,
