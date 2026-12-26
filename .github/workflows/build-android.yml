@@ -31,7 +31,18 @@ jobs:
         run: flutter pub get
 
       - name: Analyze modified Dart files
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib/go_novel_dl_repository.dart lib/main.dart lib/my_page.dart
+        shell: bash
+        run: |
+          set +e
+          flutter analyze --no-fatal-infos --no-fatal-warnings lib/go_novel_dl_repository.dart lib/main.dart lib/my_page.dart > analyze.log 2>&1
+          STATUS=$?
+          cat analyze.log
+          if [ $STATUS -ne 0 ]; then
+            grep -E "error •|Error:|ERROR" analyze.log | head -n 20 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit $STATUS
+          fi
 
       - name: Build Android APK (arm64-v8a)
         run: flutter build apk --release --target-platform android-arm64
